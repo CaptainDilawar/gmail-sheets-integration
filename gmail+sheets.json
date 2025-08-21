@@ -1,0 +1,168 @@
+{
+  "name": "gmail+sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        -64
+      ],
+      "id": "ad40f77a-467e-4c2a-a741-5ea905790b88",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VJFnsf3gAkTPQC8I",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IsVHC-y5CsYj92AiXFLLro5ZEgvyuGFOUmDQ-1UdE8o",
+          "mode": "list",
+          "cachedResultName": "Gmails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsVHC-y5CsYj92AiXFLLro5ZEgvyuGFOUmDQ-1UdE8o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsVHC-y5CsYj92AiXFLLro5ZEgvyuGFOUmDQ-1UdE8o/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Subject Line": "={{ $json.headers.subject }}",
+            "Email Body": "={{ $json.textAsHtml }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Subject Line",
+              "displayName": "Subject Line",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Body",
+              "displayName": "Email Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        -64
+      ],
+      "id": "5b54ed7b-e863-4a24-9b62-cd2d7f52a321",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SFAgu0llvdNEkB7b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        -64
+      ],
+      "id": "65d7cbf9-1ed2-484d-b28d-ee9c4d1e0032",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "content": "## Working of this workflow \nIt fetches the new mails from the gmail and stores the subject and the html email body in the google sheet."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "f02593b1-bf74-40fd-835a-339626f72f0a",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "22389cef-fc13-47af-999e-fd6667255304",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "eb47512b29ab60a85a8a79b4414f09b7d8af16f197eee56ff40851ea353562fb"
+  },
+  "id": "KA6gaT8Z8i810QYJ",
+  "tags": []
+}
